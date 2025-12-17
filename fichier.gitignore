@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.exe
+*.dll
+*.pdb
+
+# Packages
+*.nupkg
+packages/
+
+# Autres
+*.log

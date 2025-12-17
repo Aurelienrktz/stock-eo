@@ -1,0 +1,58 @@
+﻿<Window x:Class="STOCK_EO.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:STOCK_EO"
+        mc:Ignorable="d"
+        Title="STOCK-EO" Height="711" Width="1210"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="463*"/>
+            <RowDefinition Height="4*"/>
+        </Grid.RowDefinitions>
+        <Grid.Background>
+            <ImageBrush ImageSource="/image/BG.png" Stretch="UniformToFill"/>
+        </Grid.Background>
+        <StackPanel Orientation="Vertical" Background="#FF464667" Margin="0,1,1015,0" Grid.RowSpan="2">
+            <!-- Image LOGO -->
+
+            <!-- Bouton menu -->
+            <Grid HorizontalAlignment="Left" Width="189"  Height="200" Margin="0,50,0,50">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="5*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Image Grid.Row="0" Source="/image/logo-removebg-preview.png"/>
+                <TextBlock Grid.Row="1" TextWrapping="Wrap" Text="STOCK-EO" HorizontalAlignment="Center" FontFamily="/STOCK-EO;component/Font/#Poppins Medium" FontSize="22" Foreground="White"/>
+            </Grid >
+
+            <!-- Bouton menu -->
+            <StackPanel Orientation="Horizontal" Margin="15">
+                <Image Source="/image/icon/dashboard (3).png" Height="35" Width="35" Margin="0,0,5,0"/>
+                <TextBlock Cursor="Hand" x:Name="Dashboardbtn" Text="Dashboard" Foreground="White" VerticalAlignment="Center" MouseDown="Btn1_Click" FontSize="15" FontFamily="/STOCK-EO;component/Font/#Poppins Medium" MouseEnter="animHover" MouseLeave="animHoverOut"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="15">
+                <Image Source="/image/icon/open-box.png" Height="40" Width="40" Margin="0,0,5,0"/>
+                <TextBlock Cursor="Hand" x:Name="Produitbtn" Text="Produit" Foreground="White" VerticalAlignment="Center" MouseDown="Btn2_Click" FontSize="15" FontFamily="/STOCK-EO;component/Font/#Poppins Medium"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="15">
+                <Image Source="/image/icon/clock (2).png" Height="40" Width="40" Margin="0,0,5,0"/>
+                <TextBlock Cursor="Hand" x:Name="Historiquebtn" MouseDown="Btn3_Click" Text="Historique" Foreground="White" VerticalAlignment="Center" FontSize="15" FontFamily="/STOCK-EO;component/Font/#Poppins Medium"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="15">
+                <Image Source="/image/icon/alert (2).png" Height="40" Width="40" Margin="0,0,5,0"/>
+                <TextBlock Cursor="Hand" x:Name="Alertebtn" MouseDown="Btn4_Click" Text="Alerte" Foreground="White" VerticalAlignment="Center" FontSize="15" FontFamily="/STOCK-EO;component/Font/#Poppins Medium"/>
+            </StackPanel>
+            
+
+
+        </StackPanel>
+
+        <Frame NavigationUIVisibility="Hidden" x:Name="MainFrame" HorizontalAlignment="Left" Height="680" VerticalAlignment="Bottom" Width="1015" Margin="187,0,0,0" Grid.RowSpan="2"/>
+
+
+    </Grid>
+
+</Window>

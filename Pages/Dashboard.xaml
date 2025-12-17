@@ -1,0 +1,374 @@
+﻿<Page x:Class="STOCK_EO.Pages.Dashboard"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+      mc:Ignorable="d" 
+      d:DesignHeight="680" d:DesignWidth="1015"
+      Title="Dashboard"
+      >
+
+    <!-- STYLE: hover/clic par animation d’opacité (pas de ColorAnimation) -->
+    <Page.Resources>
+        <!-- BOUTON FILTRER -->
+        <Style x:Key="TabButtonStyle" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <!-- calque de base avec la couleur par défaut du bouton -->
+                        <Border x:Name="baseB"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5">
+                            <Grid>
+                                <!-- calque survol -->
+                                <Border x:Name="hoverB"
+                                        Background="#FF6E6EFF"
+                                        CornerRadius="5"
+                                        Opacity="0"/>
+                                <!-- calque clic -->
+                                <Border x:Name="pressedB"
+                                        Background="#FF2A2A75"
+                                        CornerRadius="5"
+                                        Opacity="0"/>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  Margin="{TemplateBinding Padding}"/>
+                            </Grid>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <!-- SURVOL -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="hoverB"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="1" Duration="0:0:0.15"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="hoverB"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="0:0:0.15"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <!-- CLIC -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="pressedB"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="1" Duration="0:0:0.07"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="pressedB"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <!-- Désactivé -->
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="baseB" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- BOUTON FILTRER -->
+        <Style x:Key="TabButtonStyle2" TargetType="Button">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <!-- calque de base avec la couleur par défaut du bouton -->
+                        <Border x:Name="baseB"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="5" BorderBrush="White">
+                            <Grid>
+                                <!-- calque survol -->
+                                <Border x:Name="hoverB"
+                                        Background="#FFD6D6D6"
+                                        BorderBrush="White"
+                                        CornerRadius="5"
+                                        Opacity="0"/>
+                                <!-- calque clic -->
+                                <Border x:Name="pressedB"
+                                        Background="#FFA2A2A2"
+                                        BorderBrush="White"
+                                        CornerRadius="5"
+                                        Opacity="0"/>
+                                <ContentPresenter HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"
+                                                  Margin="{TemplateBinding Padding}"/>
+                            </Grid>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <!-- SURVOL -->
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="hoverB"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="1" Duration="0:0:0.15"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="hoverB"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="0:0:0.15"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <!-- CLIC -->
+                            <Trigger Property="IsPressed" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="pressedB"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="1" Duration="0:0:0.07"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="pressedB"
+                                                             Storyboard.TargetProperty="Opacity"
+                                                             To="0" Duration="0:0:0.12"/>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+
+                            <!-- Désactivé -->
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="baseB" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+
+    <Grid Margin="0,0,0,0">
+
+        <Border HorizontalAlignment="Left" Height="155" VerticalAlignment="Top" Width="595" Background="#FF3A3A5A" Padding="10" CornerRadius="10" Margin="0,30,0,0">
+            <StackPanel Orientation="Vertical">
+                <TextBlock  Style="{StaticResource TitleStyle}"  HorizontalAlignment="Center" TextWrapping="Wrap" Text="Inventaire :"  Foreground="#FFFDFDFD" FontSize="20"/>
+                <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Width="573" Height="100" Margin="0,10,0,0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0"  Background="#FF2ECC71" BorderThickness="1" Width="180" CornerRadius="20" Padding="10" >
+                        <StackPanel Orientation="Vertical" >
+                            <TextBlock  Style="{StaticResource TitleStyle}"  TextWrapping="Wrap" Text="Valeur Totale:"  FontSize="15" Foreground="White"/>
+                            <TextBlock x:Name="ValeurTotale" TextWrapping="Wrap" Text="1.500.000" FontSize="20" Foreground="White" />
+                            <TextBlock TextWrapping="Wrap" Text="ARIARY" FontSize="20" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="1"   Background="#FF5DADE2" BorderThickness="1" Width="180" CornerRadius="20" Padding="10">
+                        <StackPanel>
+                            <TextBlock  Style="{StaticResource TitleStyle}" TextWrapping="Wrap" Text="Produit en Stock:" FontSize="15" Foreground="White"/>
+                            <TextBlock x:Name="NombreProduit" TextWrapping="Wrap" Text="290" FontSize="20" Foreground="White"/>
+                            <TextBlock TextWrapping="Wrap" Text="PRODUITS" FontSize="20" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Column="2"   Background="#FFE74C3C" BorderThickness="1" Width="180" CornerRadius="20" Padding="10">
+                        <StackPanel>
+                            <TextBlock  Style="{StaticResource TitleStyle}" TextWrapping="Wrap" Text="Article en alerte:" FontSize="15" Foreground="White"/>
+                            <TextBlock x:Name="Nombre_Produit_Alerte" TextWrapping="Wrap" Text="5" FontSize="20" Foreground="White"/>
+                            <TextBlock TextWrapping="Wrap" Text="ARTICLE" FontSize="20" Foreground="White"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Border>
+        <Border Background="#FF3A3A5A" HorizontalAlignment="Left" Height="231" VerticalAlignment="Top" Width="595" Margin="0,219,0,0" CornerRadius="10" Padding="10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="5*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Style="{StaticResource TitleStyle}" Grid.Row="0" Text="Liste de produit" HorizontalAlignment="Center" Foreground="#FFFDFDFD" FontSize="20" Margin="0,10,0,0"/>
+                <DataGrid Grid.Row="1" x:Name="Liste_Produit" Height="147" BorderBrush="#FF3A3A5A" Background="#FF3A3A5A" 
+                                AutoGenerateColumns="False"
+                                GridLinesVisibility="Horizontal" 
+                                HorizontalGridLinesBrush="#D9D9D9" 
+                                ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                                HorizontalScrollBarVisibility="Disabled"
+                                Margin="0,20,10,0" Padding="0"
+                                BorderThickness="0"
+                                RowBackground="Transparent"
+                                AlternatingRowBackground="Transparent"
+                          HeadersVisibility="Column" HorizontalAlignment="Right" Width="555" FontFamily="/STOCK-EO;component/Font/#Roboto"
+                          >
+                    <DataGrid.Resources>
+
+                        <Style TargetType="{x:Type DataGridCell}">
+                            <Setter Property="Padding" Value="10"/>
+                            <!-- Espace horizontal et vertical -->
+
+                        </Style>
+                        <Style TargetType="{x:Type DataGridColumnHeader}">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderBrush" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="White"/>
+                            <!-- ou la couleur de ton texte -->
+                        </Style>
+                    </DataGrid.Resources>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Nom" Binding="{Binding Nom}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#ECECEC"/>
+                                    <Setter Property="Padding" Value="0,5,5,5"/>
+                                    <Setter Property="FontFamily" Value="Britannic Bold" />
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#D9D9D9"/>
+                                    <Setter Property="Padding" Value="0,5,5,5"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Prix" Binding="{Binding Prix, StringFormat={}{0:N0} Ar,ConverterCulture=fr-FR}" Width="*" FontFamily="/STOCK-EO;component/Font/#Roboto">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="#74CDFF"/>
+                                    <Setter Property="Padding" Value="0,5,5,5"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Grid.Row="1" x:Name="alerteVide1" Visibility="Collapsed" Text="Vide" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="red" FontSize="30"/>
+            </Grid>
+        </Border>
+        <Border CornerRadius="15" Background="#FF3A3A5A" HorizontalAlignment="Left" Height="275" VerticalAlignment="Top" Width="250" Margin="665,60,0,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="4*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Calendrier -->
+                <Calendar x:Name="Calendrier" SelectionMode="SingleRange" Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10,26,10,5" Width="230" Height="189">
+                </Calendar>
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Style="{StaticResource TabButtonStyle2}" Cursor="Hand" Grid.Column="0" Content="Annuler" HorizontalAlignment="Right" VerticalAlignment="Center" Height="25" Width="75" Margin="0,0,10,0" Background="#FFA4A4A4" BorderBrush="White" Foreground="Black" Click="Annuler"/>
+                    <Button Style="{StaticResource TabButtonStyle}" Cursor="Hand" Grid.Column="1" Content="Filtrer" HorizontalAlignment="Left" VerticalAlignment="Center" Height="25" Width="75" Margin="10,0,0,0" Background="#BF1B1BFF" Foreground="White" BorderBrush="#BF1B1BFF" Click="Filter"/>
+                </Grid>
+            </Grid>
+        </Border>
+        <Border 
+    BorderThickness="1" 
+    HorizontalAlignment="Left" 
+    Height="202" 
+    VerticalAlignment="Top" 
+    Width="451" 
+    Margin="10,468,0,0"
+    CornerRadius="20"
+    Padding="15" 
+    Background="#FF3A3A5A">
+            <!-- Titre
+            <TextBlock Text="Total Distributions"
+                   Foreground="White"
+                   FontSize="16"
+                   FontWeight="Bold"
+                   Margin="0,0,0,10"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"/>
+            <Grid>
+                <lvc:CartesianChart>
+                    <lvc:CartesianChart.Series>
+                        <lvc:LineSeries Title="Série 1" Values="3,5,7,4,6,8"/>
+                    </lvc:CartesianChart.Series>
+                </lvc:CartesianChart>
+            </Grid>
+            -->
+
+            <!-- Graphique LiveCharts -->
+            <lvc:CartesianChart Name="weeklyChart"
+                        Foreground="White"
+                        LegendLocation="None">
+
+                <!-- Axe X (jours) -->
+                <lvc:CartesianChart.AxisX>
+                    <lvc:Axis Title="Jour"
+                      Foreground="White"
+                      Labels="Lun,Mar,Mer,Jeu,Ven,Sam,Dim"/>
+                </lvc:CartesianChart.AxisX>
+
+                <!-- Axe Y (produits vendus) -->
+                <lvc:CartesianChart.AxisY>
+                    <lvc:Axis Title="Produits vendus"
+                      Foreground="White"
+                      MinValue="0" 
+                      MaxValue="100"/>
+                </lvc:CartesianChart.AxisY>
+
+                <!-- Série (colonnes) -->
+                <lvc:CartesianChart.Series>
+                    <lvc:ColumnSeries Title="Ventes"
+                              Values="{Binding Ventes}"
+                              StrokeThickness="0"
+                              DataLabels="True" Foreground="White">
+                        <lvc:ColumnSeries.Fill>
+                            <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                <GradientStop Color="#FF146461" Offset="0"/>
+                                <GradientStop Color="#FFC8F7F5" Offset="1"/>
+                            </LinearGradientBrush>
+                        </lvc:ColumnSeries.Fill>
+                    </lvc:ColumnSeries>
+                </lvc:CartesianChart.Series>
+            </lvc:CartesianChart>
+        </Border>
+    </Grid>
+</Page>
